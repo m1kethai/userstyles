@@ -1,6 +1,6 @@
 /* ==UserStyle==
 @name StretchGPT: Extra Wide ChatGPT Conversations
-@version 7.5.2
+@version 7.5.3
 @author m1kethai
 @description A collection of configurable ChatGPT enhancements that allows you to resize the main chat area and other major aspects of the UI - plus several additional toggleable features for color customization, hiding/removing annoying elements, and more.
 @namespace https://github.com/m1kethai/userstyles/tree/main/StretchGPT
@@ -113,7 +113,7 @@
                 1: 85%, 80%, 70%;
                 2: 95%, 90%, 80%;
                 3: 97%, 90%, 90%;
-                4: 99%, 99%, 99%;
+                4: 100%, 100%, 100%;
             };
             @viewportWidths: if(@stretchFactor =1, @breakpointChatWidths[1], if(@stretchFactor =2, @breakpointChatWidths[2], if(@stretchFactor =3, @breakpointChatWidths[3], @breakpointChatWidths[4])));
 
@@ -127,8 +127,14 @@
                 --thread-content-responsive-max-width: var(--stretchWidth) !important;
                 --thread-content-margin: 0rem !important;
                 --thread-composer-bottom-inset: 0 !important;
+
                 // TODO: use this native variable for all the "stretch" logic/values (responsively customize the thread padding instead of its width)
-                --thread-body-inline-padding: 0rem !important;
+                @threadBodyBasePadding: calc(@stretchFactor*0.2rem);
+                --thread-body-inline-padding: @threadBodyBasePadding;
+                padding-block-end: @threadBodyBasePadding;
+                >div.flex.min-h-full {
+                    padding-block-end: 0;
+                }
             }
         }
 
@@ -138,7 +144,9 @@
         }
 
         /* ===== HIDE DISCLAIMER ===== */
-        @{-disclaimer} when(@hideDisclaimer =1) { display: none; }
+        @{-disclaimer} when(@hideDisclaimer =1) {
+            visibility: hidden;
+        }
 
         /* ===== COLORIZE ===== */
         .colorLib() {
