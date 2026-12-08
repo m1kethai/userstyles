@@ -1,6 +1,6 @@
 /* ==UserStyle==
 @name StretchGPT [DEV]
-@version 7.5.3-dev.0
+@version 7.5.4-dev.0
 @author m1kethai
 @description A solid collection of flexible and robust UI enhancements for ChatGPT. Expand the chat window to whatever size you want, hide annoying elements, and apply adaptive color customizations to any/all major UI elements/components. Every feature is independently configurable and optional/toggleable, with most disabled by default.
 @namespace https://github.com/m1kethai/userstyles/tree/dev/StretchGPT
@@ -134,6 +134,13 @@
                 padding-block-end: @threadBodyBasePadding;
                 >div.flex.min-h-full {
                     padding-block-end: 0;
+                }
+
+                //* prevent svg-based card components (diagrams, illustrations, interactive widgets, etc.) from expanding to the entire chat width
+                div[data-d-component="card"] {
+                    @cardMaxWidth: min(700px, calc(var(--stretchWidth)*.75));
+                    max-width: @cardMaxWidth;
+                    margin-inline: auto;
                 }
             }
         }
